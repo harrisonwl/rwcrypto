@@ -1,5 +1,19 @@
 This code started originally in my (private) pqc repo.
 
+The `Reference.*` step ops (and `Round1` / `Rounds` / `RW_Pi` / `One`) are
+part of the `rwcrypto` library (`src/sha3` in `package.yaml`). Load them with:
+
+```
+stack repl src/sha3/Reference/Pi.hs
+```
+
+or, from a plain `stack repl`:
+
+```
+ghci> import Reference.Pi as RP
+ghci> :type RP.pi
+```
+
 This design is drawn directly from the SHA-3 Standard:
   * https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.202.pdf
 

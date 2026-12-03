@@ -28,6 +28,17 @@ library
       SHA256
       KeeLoq
       KeeLoqLearn
+      Reference.Layout
+      Reference.Theta
+      Reference.Rho
+      Reference.Pi
+      Reference.Chi
+      Reference.Iota
+      Reference.Rnd
+      Round1
+      Rounds
+      RW_Pi
+      One
   other-modules:
       BasicSHA256
       Byte256
@@ -40,6 +51,7 @@ library
       src
       src/sha256
       src/keeloq
+      src/sha3
   ghc-options: -Wall -Wcompat -Widentities -Wno-name-shadowing -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
   build-depends:
       base ==4.20.*

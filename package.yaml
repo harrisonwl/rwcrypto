@@ -52,13 +52,18 @@ ghc-options:
 library:
   # Scoped to a set that builds cleanly. Add more source-dirs + exposed-modules
   # as you re-enable other ciphers (aes, salsa20, cubehash, pipelining, ...).
+  # NOTE: do not add src/aes or src/blake2b until their module names match the
+  # file layout (many files declare Aes.* / Reference.* but sit directly under
+  # those source-dirs, so a naive hpack regenerate breaks the build).
   source-dirs:
     - src
-    - src/aes
-    - src/blake2b
-    - src/blake2b/Reference
     - src/sha256
     - src/keeloq
+    # SHA-3 / Keccak-f[1600]: Reference.* step ops live under src/sha3/Reference/
+    # (module root = src/sha3). stash/*.hs.stash and test/kruft.hs.bak are
+    # deliberately not .hs so they stay out of the library; test/Test.hs is a
+    # manual harness (not part of the library).
+    - src/sha3
   exposed-modules:
     - SHA256
     # KeeLoq rolling-code models (src/keeloq). KeeLoq/KeeLoqLearn are plain
@@ -66,6 +71,18 @@ library:
     # with rwc, not GHC (see src/keeloq/README.md).
     - KeeLoq
     - KeeLoqLearn
+    # SHA-3 reference step operations and reactive wrappers.
+    - Reference.Layout
+    - Reference.Theta
+    - Reference.Rho
+    - Reference.Pi
+    - Reference.Chi
+    - Reference.Iota
+    - Reference.Rnd
+    - Round1
+    - Rounds
+    - RW_Pi
+    - One
 
 executables:
   rwcrypto-exe:
