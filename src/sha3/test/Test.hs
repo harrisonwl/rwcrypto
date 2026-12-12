@@ -25,15 +25,21 @@ import Reference.Chi(chi)
 import Reference.Rnd(rnd)
 
 sha3dir :: String
+-- sha3dir = "/Users/bill/work/rwcrypto/src/sha3/test/testvectors/"
 sha3dir = "/Users/bill/work/rwcrypto/src/sha3/test/testvectors/"
 
+skip2 :: FilePath -> IO String
+skip2 f = do
+             contents <- readFile f
+             let remaining = Prelude.drop 2 (lines contents)
+             return (concat remaining)
   
 mkA :: [[W 64]] -> A
 mkA ls = fromList $ Prelude.map fromList ls
 
 test :: (A -> A) -> FilePath -> IO (Maybe [Bool])
 test f file = do
-    c <- readFile (sha3dir Prelude.++ file)
+    c   <- skip2 (sha3dir Prelude.++ file)
     mtb <- mkTestBattery c
     case mtb of
           Just tb -> return $ Just (Prelude.map (\ (a,a') -> f a Prelude.== a') tb)

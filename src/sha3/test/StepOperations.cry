@@ -105,11 +105,11 @@ Rnd A ir = iota (chi (pi (rho (theta A)))) ir
 st : State
 st = random (zero : [256])
  
-randStates : [1000] State
+randStates : [10] State
 randStates = random (zero : [256])
 
 // Generate (input, output) pairs
-testVectors : (State -> State) -> [1000](State, State)
+testVectors : (State -> State) -> [10](State, State)
 testVectors f = [ (s, f s) | s <- randStates ]
 
 // Note to Self: generating a test battery

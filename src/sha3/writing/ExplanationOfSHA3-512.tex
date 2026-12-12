@@ -1,0 +1,216 @@
+\documentclass[12pt]{article}
+\usepackage{geometry}                % See geometry.pdf to learn the layout options. There are lots.
+\geometry{letterpaper}                   % ... or a4paper or a5paper or ... 
+%\geometry{landscape}                % Activate for for rotated page geometry
+%\usepackage[parfill]{parskip}    % Activate to begin paragraphs with an empty line rather than an indent
+\usepackage{graphicx}
+%\usepackage{amssymb}
+\usepackage{epstopdf}
+
+\DeclareGraphicsRule{.tif}{png}{.png}{`convert #1 `dirname #1`/`basename #1 .tif`.png}
+
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tthaskell}
+%\usepackage{ucs}
+%\usepackage{bbm}
+%%\usepackage[utf8]{inputenc}
+%\newcommand{\agda}[1]{{\small\ensuremath{\mathtt{#1}}}}
+
+%\usepackage{amsfonts}
+%\usepackage{amsmath} 
+\usepackage{amssymb} 
+\usepackage{amsthm}
+\usepackage[reqno]{amsmath}
+\usepackage{stmaryrd}
+
+\usepackage[english]{babel}
+\usepackage[latin1]{inputenc}
+\usepackage{turnstile}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+%\usepackage{natbib}
+\usepackage{fancyvrb}
+\usepackage{proof}
+
+\usepackage{epigraph}
+
+\setlength\epigraphrule{0.0pt}
+\setlength\epigraphwidth{12cm}
+\usepackage{etoolbox}
+\usepackage{multicol}
+
+\newcommand{\guileft}{\ensuremath{\mbox{\guillemotleft}}}
+\newcommand{\guiright}{\ensuremath{\mbox{\guillemotright}}}
+%\renewcommand{\parallel}{\ensuremath{\mbox{\guilsinglleft}\!\!\ast\!\!\mbox{\guilsinglright}}}
+
+\newcommand{\tinycite}[1]{{\textcolor{gray}{{\tiny{\cite{#1}}}}}}
+\newcommand{\makecite}[1]{{\textcolor{blue}{{\tiny{(#1)}}}}}
+
+\newcommand{\boldcite}[1]{{\textcolor{blue}{{\bf{\tiny{\cite{#1}}}}}}}
+
+
+\makeatletter
+\patchcmd{\epigraph}{\@epitext{#1}}{\itshape\@epitext{#1}}{}{}
+\makeatother
+
+\newcommand{\forget}[1]{}
+
+\DefineVerbatimEnvironment
+   {code}{Verbatim}
+   {fontsize=\small} % Add fancy options here if you like.
+
+\DefineVerbatimEnvironment
+   {ncode}{Verbatim}
+   {fontsize=\normalsize} % Add fancy options here if you like.
+
+\DefineVerbatimEnvironment
+   {tcode}{Verbatim}
+   {fontsize=\tiny} % Add fancy options here if you like.
+
+\DefineVerbatimEnvironment
+   {fcode}{Verbatim}
+   {fontsize=\footnotesize} % Add fancy options here if you like.
+   
+\DefineVerbatimEnvironment
+   {scode}{Verbatim}
+   {fontsize=\scriptsize} % Add fancy options here if you like.
+
+\usepackage{inconsolata} % Font family code is 'zi4'
+% Option A: Apply globally to all Verbatim environments
+%\fvset{fontfamily=zi4}
+\fvset{fontfamily=rm}
+
+\newcommand{\band}{\ensuremath \mathbin{\&} }
+\newcommand{\bor}{ \ensuremath \mathbin{||} }
+\newcommand{\bnot}{\ensuremath {\mathord{\sim}}}
+\newcommand{\blshift}{\ensuremath \ll }
+\newcommand{\bxor}{\hspace{0.2em}\textsuperscript{$\wedge$}\hspace{0.2em}}
+\newcommand{\revs}{\ensuremath \mathit{revs}_N}
+\newcommand{\judge}[3]{\ensuremath{#1 \vdash #2 ~:~ \mathtt{#3}}}
+% Various binds
+
+\newcommand{\bind}{\ensuremath{\mbox{{\texttt{{>}{>}{=}}}}}}
+\newcommand{\bindnull}{\ensuremath{\mbox{{\texttt{{>}{>}}}}}}
+\newcommand{\shbind}{\ensuremath{\mbox{{\small{\bind}}}}}
+\newcommand{\sembind}{\ensuremath{{\texttt{{<}{>}{=}}}}}
+
+%\newcommand{\hbindnull}[1]{\ensuremath{\footnotesize{\texttt{{>}{>}}}_{\mbox{\tiny {\it #1}}}}}
+\hscommand{\myhsdo}[2][t]{%
+  \hsalign[#1]{%
+    \hskwd{do} 
+    %\quad
+    ~
+    \hsalign{#2}\\
+    }%
+  }
+  
+\newcommand{\shiftleft}{\ensuremath{\mbox{{\texttt{{<}{<}}}}}}
+\newcommand{\word}[1]{\ensuremath{\mbox{{\footnotesize{\texttt{W#1}}}}}}
+%\newcommand{\hcode}[1]{\ensuremath{\mbox{{\footnotesize{\texttt{#1}}}}}}
+%\newcommand{\hcode}[1]{\ensuremath{\footnotesize{\mathtt{#1}}}}
+%\newcommand{\hcode}[1]{{\normalsize{\ensuremath{\mathtt{#1}}}}}
+
+
+\newcommand{\returnSt}{\ensuremath{\texttt{return}_{\texttt{ST}}}}
+\newcommand{\rt}{\ensuremath{\triangleright}}
+\newcommand{\supscript}[2]{\ensuremath{\mathtt{#1}^{\mathtt{#2}}}}
+\newcommand{\WriterPlus}{\supscript{Writer}{+}}
+\renewcommand{\Re}[1]{\supscript{Re}{#1}}
+\newcommand{\triple}[3]{\ensuremath{\mathtt{(}\mathtt{#1} \times \mathtt{#2} \times \mathtt{#3}\mathtt{)}}}
+\newcommand{\pair}[2]{\ensuremath{\mathtt{(}\mathtt{#1} \times \mathtt{#2} \mathtt{)}}}
+
+\newcommand{\judgment}[3]{\ensuremath{\mathtt{#1} \vdash \mathtt{#2} : \mathtt{#3} }}
+\renewcommand{\Re}[1]{\supscript{Re}{#1}}
+\newcommand{\ReInf}{\supscript{Re}{\infty}}
+
+\newcommand{\LambdaR}{\(\Lambda\)\textsuperscript{r}}
+
+\newcommand{\wpcons}[2]{\ensuremath{#1 \rhd[ #2 ]}}
+\newcommand{\lus}{\ensuremath{\mbox{\textscale{1.5}{\textunderscore}}}} % large underscore
+
+\newcommand{\Value}[1]{\ensuremath{\ulcorner{#1}\urcorner}}
+
+\usepackage{float}
+\usepackage[rflt]{floatflt}
+
+%\floatstyle{ruled}
+\newfloat{experiment}{thp}{lop}
+\floatname{experiment}{Experiment}
+\newfloat{program}{thp}{lop}
+\floatname{program}{Listing}
+\floatstyle{boxed} 
+\restylefloat{figure}
+
+
+\input{globals}
+%\newcommand{\Keccak}{\rmfamily{\scshape{Keccak}}}
+\newcommand{\Keccak}{\ensuremath{\text{\textsc{Keccak}}}}
+
+\title{Explaining SHA3-512 definition}
+%\author{The Author}
+%\date{}                                           % Activate to display a given date or no date
+
+\begin{document}
+\maketitle
+%\section{}
+%\subsection{}
+%
+%\begin{proof}
+%We expand the left-hand side directly:
+%\begin{align*}
+%  \lefteqn{(x + y)^2 - (x - y)^2} \\
+%    &= (x^2 + 2xy + y^2) - (x^2 - 2xy + y^2) \tag*{[Expand squares]} \\
+%     \intertext{Next, distribute the negative sign across the second group:}
+%    &= x^2 + 2xy + y^2 - x^2 + 2xy - y^2     \tag*{[Distribute negative]} \\
+%    &= 4xy.                                  \tag*{[Combine like terms]} \\ 
+%    & \qedhere
+%\end{align*}
+%\end{proof}
+
+\begin{proof}
+Unrolling definitions
+\begin{align*}
+\lefteqn{\text{SHA3-512}(M)} 
+\tag*{[Section 6.1, pg. 20]}
+\\
+&= \Keccak[1024](M{\parallel}\texttt{01},512) 
+\tag*{[ \(\therefore\) c=1024, d=512]}
+\\
+&= \textsc{Sponge}[\Keccak{\text{-}}p[1024,24], \text{pad10*1}, 1600-c](M{\parallel}\texttt{01},d) 
+\tag*{[Section 5.2, bottom]}
+\\
+&= \textsc{Sponge}[\Keccak{\text{-}}p[1024,24], \text{pad10*1}, 576](M{\parallel}\texttt{01},512) \tag*{[Simplification]}
+\intertext{N.b., \(24 = 12 + 2\ell\) implies \(\ell = 6\), and \(r + c = 1600\) implies \(r=576\).}
+%\\
+&= \textsc{Sponge}[\text{Rnd}, \text{pad10*1}, 576](M{\parallel}\texttt{01},512) \tag*{[Section 3.3, pg. 16]}
+ \intertext{where \(\text{Rnd}(\mathbf{A}, i_r) = \iota(\chi(\pi(\rho(\theta(\mathbf{A}))))), i_r)\).}
+\end{align*}
+\end{proof}
+
+\begin{tabular}{|l||l|l|}
+\hline
+$b$ & $1600$ & Width 
+\\ \hline
+$c$ & $1024$ & Capacity
+\\\hline
+$r$ & $576$ & Rate
+\\\hline
+$d$ & $512$ & Length of digest of hash function
+\\\hline
+$\ell$ & $6$ & $log_2(w)$, where $w$ is the lane size
+\\
+\hline
+\end{tabular}
+
+
+\end{document}  
+
+
+
+
+
+
+
+
+

@@ -35,6 +35,7 @@ library
       Reference.Chi
       Reference.Iota
       Reference.Rnd
+      Reference.Keccak
       Round1
       Rounds
       RW_Pi
