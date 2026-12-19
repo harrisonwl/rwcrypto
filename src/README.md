@@ -4,7 +4,7 @@ I'll assume you have stack.
 
 First, install ReWire from the public github:
 
-- git clone https://github.com/twosixlabs/ReWire
+- git clone https://github.com/rewire-hardware/ReWire
 - cd ReWire; stack install
 - Move rsp24_codebase into this ReWire top directory
 - Change directory to rsp24_codebase.
